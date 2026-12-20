@@ -55,7 +55,7 @@
     bash ANALYSIS-CODES/CURVES.sh
     bash ANALYSIS-CODES/FPOCKET-R.sh
 
-## Installation of required software
+## Installation of Required Softwares
 
 ### Miniconda
 
