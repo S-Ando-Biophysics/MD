@@ -1,0 +1,32 @@
+NVT equilibration, 100 ps
+&cntrl
+  imin             = 0,
+  dt               = 0.002,
+  ntc              = 2,
+  ntf              = 2,
+  tol              = 1e-06,
+  ntt              = 3,
+  gamma_ln         = 2.0,
+  temp0            = 310.0,
+  ! -1: independent random initial velocities (default).
+  ! Use the same fixed positive seed in both runs for matched velocity generation.
+  ! For multiple replica pairs, use a different fixed seed for each pair.
+  ig               = -1,
+  igb              = 0,
+  cut              = 10.0,
+  iwrap            = 0,
+  ntxo             = 2,
+  ioutfm           = 1,
+  irest            = 0,
+  ntx              = 1,
+  tempi            = 310.0,
+  ntb              = 1,
+  ntp              = 0,
+  nstlim           = 50000,
+  ntpr             = 500,
+  ntwx             = 500,
+  ntwr             = 5000,
+  ntr              = 1,
+  restraint_wt     = 10.0,
+  restraintmask    = '!(@H=|:WAT,HOH,TIP3,OPC,Na+,K+,Cl-,NA,K,CL,MG,MG2+,CA2+,ZN2+)',
+/
