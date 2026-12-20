@@ -63,7 +63,7 @@
     bash ~/Miniconda3-latest-Linux-x86_64.sh
     source ~/.bashrc
 
-### AmberTools
+### AMBER (AmberTools)
 
     tar xvfj ambertools26.tar.bz2
     cd ambertools26_src
@@ -72,6 +72,17 @@
     ./run_cmake
     make install
     echo "source ~/ambertools26/amber.sh" >> ~/.bashrc
+    source ~/.bashrc
+
+### AMBER (Pmemd)
+
+    tar xvfj pmemd26.tar.bz2
+    cd pmemd26_src
+    ./update_pmemd --update
+    cd build
+    ./run_cmake
+    make install
+    echo "source ~/pmemd26/amber.sh" >> ~/.bashrc
     source ~/.bashrc
 
 ### ACPYPE
@@ -96,6 +107,8 @@
 
 ### 3DNA
 
+https://github.com/x3dna-dssr/x3dna-v2.4
+
     sudo apt update
     sudo apt install ruby
     sudo su
@@ -109,6 +122,8 @@
     source ~/.bashrc
 
 ### Curves+
+
+https://curvesplus.bsc.es/
 
     tar -xvf curves+_v3.0nc.tar
     make
