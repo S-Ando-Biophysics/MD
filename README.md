@@ -3,7 +3,6 @@
 ## Download Codes
 
     git clone https://github.com/S-Ando-Biophysics/MD.git
-    cd MD
 
 ## Simulation
 ### Conventional MD Simulation Using AMBER
