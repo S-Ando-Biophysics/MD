@@ -29,7 +29,9 @@ run_stage() {
     local directory="$1" input="$2" coordinates="$3" reference="${4:-}"
     local -a args=()
     local label
+    local engine="${PMEMD_EQUIL:-$PMEMD}"
     label="$(basename "$(dirname "$directory")") / $(basename "$directory")"
+    echo "Engine: $engine"
     mkdir -p "$directory"
     if [[ -n "$reference" ]]; then
         args=(-ref "$reference")
@@ -38,7 +40,7 @@ run_stage() {
     (
         cd "$directory"
         python3 "$SETTINGS_DIR/pmemd_progress.py" --label "$label" -- \
-            "$PMEMD" -O -i input.in -p "$TOP" -c "$coordinates" \
+            "$engine" -O -i input.in -p "$TOP" -c "$coordinates" \
             -o md.out -r md.ncrst -x md.nc -inf md.info "${args[@]}"
     )
     [[ -s "$directory/md.ncrst" ]]
