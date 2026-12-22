@@ -24,9 +24,10 @@ if [[ ! -e "$ROOT" ]]; then
     }
     mkdir "$ROOT"
     python3 "$SETTINGS_DIR/gamd_export_stages.py" --check-settings "$SETTINGS_DIR/GaMD_equil.in"
-    prepare_equilibration "$ROOT"
+    # Conventional EM/NVT/NPT for GaMD use CPU PMEMD.
+    PMEMD_EQUIL=pmemd prepare_equilibration "$ROOT"
 
-    echo "Step 4: GaMD statistics and adaptive boost equilibration"
+    echo "Step 4: GaMD statistics and adaptive boost equilibration ($PMEMD)"
     mkdir "$GAMD_EQUIL"
     CHECKPOINT="$ROOT/03_NPT/06_FREE/md.ncrst"
     printf '%s\n' "$CHECKPOINT" > "$GAMD_EQUIL/source_checkpoint.txt"
