@@ -46,3 +46,14 @@ elif [[ ! -f "$RUN_DIR/SETUP_COMPLETE" ]]; then
     echo "Incomplete or previous-version GaMD preparation. Preserve the old directory and start a fresh GaMD setup." >&2
     exit 1
 fi
+
+# Split only the finished trajectory; PMEMD ran all four phases continuously.
+echo "Exporting GaMD preparation phases"
+python3 "$SETTINGS_DIR/gamd_export_stages.py" "$ROOT"
+
+if "$prepare_only"; then
+    echo "GaMD preparation finished. Check boost statistics before production."
+    exit 0
+fi
+echo "Starting fixed-boost GaMD production."
+start_production "$RUN_DIR" gamd GaMD_02_PMEMD_RESTART.sh
