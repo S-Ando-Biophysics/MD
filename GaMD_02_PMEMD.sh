@@ -24,10 +24,10 @@ if [[ ! -e "$ROOT" ]]; then
     }
     mkdir "$ROOT"
     python3 "$SETTINGS_DIR/gamd_export_stages.py" --check-settings "$SETTINGS_DIR/GaMD_equil.in"
-    # Conventional EM/NVT/NPT for GaMD use CPU PMEMD.
-    PMEMD_EQUIL=pmemd prepare_equilibration "$ROOT"
+    # Use the stage-specific engines configured in pmemd_common.sh.
+    prepare_equilibration "$ROOT" gamd
 
-    echo "Step 4: GaMD statistics and adaptive boost equilibration ($PMEMD)"
+    echo "Step 4: GaMD statistics and adaptive boost equilibration ($PMEMD_GAMD_EQUIL)"
     mkdir "$GAMD_EQUIL"
     CHECKPOINT="$ROOT/03_NPT/06_FREE/md.ncrst"
     printf '%s\n' "$CHECKPOINT" > "$GAMD_EQUIL/source_checkpoint.txt"
@@ -35,7 +35,7 @@ if [[ ! -e "$ROOT" ]]; then
     (
         cd "$GAMD_EQUIL"
         python3 "$SETTINGS_DIR/pmemd_progress.py" --label "GaMD statistics / adaptive boost equilibration" -- \
-            "$PMEMD" -O -i input.in -p "$TOP" -c "$CHECKPOINT" \
+            "$PMEMD_GAMD_EQUIL" -O -i input.in -p "$TOP" -c "$CHECKPOINT" \
             -o md.out -r md.ncrst -x md.nc -inf md.info -gamd gamd.log
     )
     [[ -s "$GAMD_EQUIL/md.ncrst" && -s "$GAMD_EQUIL/gamd-restart.dat" ]]
@@ -46,14 +46,3 @@ elif [[ ! -f "$RUN_DIR/SETUP_COMPLETE" ]]; then
     echo "Incomplete or previous-version GaMD preparation. Preserve the old directory and start a fresh GaMD setup." >&2
     exit 1
 fi
-
-# Split only the finished trajectory; PMEMD ran all four phases continuously.
-echo "Exporting GaMD preparation phases"
-python3 "$SETTINGS_DIR/gamd_export_stages.py" "$ROOT"
-
-if "$prepare_only"; then
-    echo "GaMD preparation finished. Check boost statistics before production."
-    exit 0
-fi
-echo "Starting fixed-boost GaMD production."
-start_production "$RUN_DIR" gamd GaMD_02_PMEMD_RESTART.sh
