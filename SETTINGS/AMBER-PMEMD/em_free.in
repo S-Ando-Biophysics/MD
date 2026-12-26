@@ -1,9 +1,8 @@
 Energy minimization
 &cntrl
   imin             = 1,
-  ntmin            = 1,
-  maxcyc           = 10000,
-  ncyc             = 5000,
+  ntmin            = 2,
+  maxcyc           = 50000,
   ntx              = 1,
   irest            = 0,
   ntb              = 1,
