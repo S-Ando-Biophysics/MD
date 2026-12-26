@@ -1,4 +1,4 @@
-GaMD NVT production, 500 ns; fixed boost
+GaMD NPT production, 500 ns; fixed boost
 &cntrl
   imin             = 0,
   dt               = 0.002,
@@ -21,8 +21,11 @@ GaMD NVT production, 500 ns; fixed boost
   ntpr             = 1000,
   ntwx             = 5000,
   ntwr             = 5000,
-  ntb              = 1,
-  ntp              = 0,
+  ntb              = 2,
+  ntp              = 1,
+  barostat         = 2,
+  pres0            = 1.0,
+  mcbarint         = 100,
   igamd            = 3,
   iE               = 1,
   ntave            = 50000,
