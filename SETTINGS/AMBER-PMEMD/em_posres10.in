@@ -1,9 +1,8 @@
 Energy minimization
 &cntrl
   imin             = 1,
-  ntmin            = 1,
-  maxcyc           = 10000,
-  ncyc             = 5000,
+  ntmin            = 2,
+  maxcyc           = 50000,
   ntx              = 1,
   irest            = 0,
   ntb              = 1,
@@ -17,3 +16,4 @@ Energy minimization
   restraint_wt     = 10.0,
   restraintmask    = '!(@H=|:WAT,HOH,TIP3,OPC,Na+,K+,Cl-,NA,K,CL,MG,MG2+,CA2+,ZN2+)',
 /
+
